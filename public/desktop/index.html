@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POS Desktop Flow – Prototype</title>
+<link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body>
+<div class="stage"><div class="stage-inner" id="stageInner">
+
+<!-- 1. [D] POS Cart (39693:26144) -->
+<section class="screen" id="screen-cart" data-hash="cart">
+  <div class="cart-toolbar">
+    <div class="titlebar">
+      <div class="controls"><img src="assets/menu.svg" width="24" height="24" alt=""></div>
+      <div class="actions"><img src="assets/more-horiz.svg" width="32" height="32" alt=""></div>
+      <p class="title">Tap to Select Customer</p>
+    </div>
+  </div>
+  <div class="cart-datebar">
+    <div class="cart-date"><p>Tuesday</p><p>July 1st 2025</p></div>
+    <a class="pay-btn" data-go="payment-method">$680.47</a>
+  </div>
+  <div class="cart-search">
+    <div class="search-input"><img src="assets/search.svg" width="24" height="24" alt=""><p>Enter or Scan Barcode</p></div>
+    <div class="search-icon-box"><img src="assets/barcode.svg" width="24" height="24" alt=""></div>
+  </div>
+  <div class="cart-list-wrap">
+    <div class="cart-list" id="cartList">
+      <div class="cart-list-head">
+        <div class="l"><p class="a">Carry Out</p><p class="b">XY Retail Test</p></div>
+        <p class="r">3 Items</p>
+      </div>
+    </div>
+  </div>
+  <div class="cart-side">
+    <div class="side-sec">
+      <p class="side-label">SERVICE</p>
+      <div class="side-btn-card"><div class="btn">Add Service</div></div>
+    </div>
+    <div class="side-sec">
+      <p class="side-label">NOTES</p>
+      <div class="side-btn-card"><div class="btn">Add Note</div></div>
+    </div>
+    <div class="side-sec">
+      <p class="side-label">DISCOUNTS AND PROMOS</p>
+      <div class="tf">
+        <div class="tf-row bb"><div class="link">Coupon Disocunt</div><div style="width:144px;height:22px"></div></div>
+        <div class="tf-row"><div class="link" style="height:auto">Add Discount</div><div class="bc"><img src="assets/barcode-sm.svg" width="25" height="20" alt=""></div></div>
+      </div>
+    </div>
+    <div class="side-sec">
+      <p class="side-label">OMNICHANNEL REASON</p>
+      <div class="tf"><div class="tf-select"><div class="v">Select Reason</div><div class="r"><img src="assets/kb-arrow-down.svg" width="20" height="20" alt=""></div></div></div>
+    </div>
+    <div class="side-sec">
+      <div class="tf">
+        <div class="tot-row"><p class="k">Subtotals</p><p class="v">$680.47</p></div>
+        <div class="tot-row"><p class="k">Discounts</p><p class="v">$0.00</p></div>
+        <div class="tot-row"><p class="k">Shipping</p><p class="v">$0.00</p></div>
+        <div class="tot-row"><p class="note">***Taxes of $55.47 are included***</p><div class="spacer"></div></div>
+        <div class="tot-row"><p class="k">Total</p><p class="v">$680.47</p></div>
+        <div class="tot-row"><p class="k">Paid</p><p class="v">$0.00</p></div>
+        <div class="tot-row"><p class="k">Due</p><p class="v">$680.47</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tabs">
+      <div class="tab"><img src="assets/account-circle.svg" width="24" height="24" alt=""><p>admin120</p></div>
+      <div class="tab active"><img src="assets/local-mall.svg" width="24" height="24" alt=""><p>Sales</p></div>
+      <div class="tab"><img src="assets/return.svg" width="24" height="24" alt=""><p>Returns</p></div>
+      <div class="tab"><img src="assets/discount.svg" width="24" height="24" alt=""><p>Products</p></div>
+      <div class="tab"><img src="assets/more-vert.svg" width="24" height="24" alt=""><p>More</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. [D] POS Payment Page – Choose Payment Method (39662:14651) -->
+<section class="screen" id="screen-payment-method" data-hash="payment-method">
+  <div class="pay-toolbar">
+    <div class="titlebar">
+      <button class="back-btn" data-go="cart"><span class="ic"><img src="assets/back.svg" width="24" height="24" alt=""></span><span>Back</span></button>
+      <div class="actions"><div class="done-btn disabled">Done</div></div>
+      <p class="title">Choose Payment Method</p>
+    </div>
+  </div>
+  <div class="status-bar" data-tpl="status"></div>
+    <div class="pay-main pm">
+      <div class="due-head">
+        <div class="top"><p class="lbl">Payment Due</p><p class="amt">$680.47</p></div>
+        <p class="sub">Select a payment method to continue</p>
+      </div>
+      <div class="methods">
+        <p class="lbl">PAYMENT METHODS</p>
+        <div class="mgrid">
+          <div class="mrow r1">
+            <a class="tile clickable" data-go="cash"><img src="assets/payments.svg" width="32" height="32" alt=""><p>Cash</p></a>
+            <div class="tile"><img src="assets/local-activity.svg" width="32" height="32" alt=""><p>Voucher</p></div>
+            <div class="tile"><img src="assets/adyen.svg" width="69" height="32" alt=""><p>Adyen</p></div>
+            <div class="tile"><div class="nexi-box"><img src="assets/nexi.svg" width="56" height="17.0011" alt=""></div><p>Nexi</p></div>
+          </div>
+          <div class="mrow r2">
+            <div class="tile"><img src="assets/account-balance.svg" width="32" height="32" alt=""><p>Wire Transfer</p></div>
+            <div class="tile"><img src="assets/redeem.svg" width="32" height="32" alt=""><p>XY Gift Card</p></div>
+            <div class="tile"><img src="assets/open-in-new.svg" width="32" height="32" alt=""><p>External Payment</p></div>
+            <div class="tile"><img src="assets/qr.svg" width="32" height="32" alt=""><p>Pay by QR</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+</section>
+
+<!-- 3–7. Cash Payment (39693:26333 / 26595 / 26823 / 27006 / 27185) -->
+<section class="screen" id="screen-cash" data-hash="cash">
+  <div class="pay-toolbar">
+    <div class="titlebar">
+      <button class="back-btn" data-go="payment-method"><span class="ic"><img src="assets/back.svg" width="24" height="24" alt=""></span><span>Back</span></button>
+      <div class="actions"><div class="done-btn disabled">Done</div></div>
+      <p class="title">Cash Payment</p>
+    </div>
+  </div>
+  <div class="status-bar" data-tpl="status"></div>
+    <div class="pay-main cash">
+      <div class="due-head">
+        <div class="top"><p class="lbl">Payment Due</p><p class="amt">$680.47</p></div>
+        <p class="sub">Select a payment method to continue</p>
+      </div>
+      <div class="cash-body">
+        <div class="cash-fields">
+          <div class="field"><div class="frow"><p class="k">Amount</p><p class="v">680.47</p></div></div>
+          <div class="quick">
+            <p class="lbl">Quick Amounts</p>
+            <div class="btns">
+              <button class="qbtn" data-amt="exact">Exact</button>
+              <button class="qbtn" data-amt="700">700</button>
+              <button class="qbtn" data-amt="750">750</button>
+              <button class="qbtn" data-amt="800">800</button>
+              <button class="qbtn" data-amt="900">900</button>
+            </div>
+          </div>
+          <div class="field multi">
+            <div class="frow"><p class="k">Cash In</p><p class="v ph" id="cashIn">Enter Amount</p></div>
+            <div class="fline"><img src="assets/line1.svg" width="608" height="1" alt=""></div>
+            <div class="frow"><p class="k">Change</p><p class="v ph510" id="change">0</p></div>
+          </div>
+        </div>
+        <div class="cash-actions">
+          <button class="big-btn primary" id="applyBtn">Apply Payment</button>
+          <button class="big-btn secondary">Open Cash Drawer</button>
+        </div>
+        <div class="loader-wrap">
+          <div class="gloader" id="gloader" data-state="1">
+            <div class="track"><img src="assets/loader-track.png" alt=""></div>
+            <div class="ind"><img class="i1" src="assets/loader-ind-1.png" alt=""><img class="i2" src="assets/loader-ind-2.png" alt=""><img class="i4" src="assets/loader-ind-4.png" alt=""></div>
+          </div>
+          <p id="loaderText">Processing Payment....</p>
+        </div>
+      </div>
+    </div>
+</section>
+
+<!-- 8. [D] View Confirmation Page – Receipt Options (39693:27364) -->
+<section class="screen" id="screen-receipt-options" data-hash="receipt-options">
+  <div class="pay-toolbar">
+    <div class="titlebar">
+      <button class="back-btn" data-go="cash-800"><span class="ic"><img src="assets/back.svg" width="24" height="24" alt=""></span><span>Back</span></button>
+      <div class="actions"><button class="done-btn" data-go="cart">Done</button></div>
+      <p class="title">Receipt Options</p>
+    </div>
+  </div>
+  <div class="status-bar" data-tpl="status"></div>
+  <div class="alert-due"><div class="in"><p class="a">Amount Due to Customer</p><p class="b" id="dueToCustomer">$119.53</p></div></div>
+  <div class="ro-body">
+    <div class="ro-secs">
+      <div>
+        <p class="ro-title">Order Summary</p>
+        <div class="ro-card pad"><div class="ro-row">
+          <div class="ro-lead"><img src="assets/receipt-long.svg" width="24" height="24" alt=""><p class="lh20">Sale #6345274622</p></div>
+          <div class="view-btn">View</div>
+        </div></div>
+      </div>
+      <div>
+        <p class="ro-title">Payment Reference NUmber</p>
+        <div class="ro-card padr16"><div class="ro-lead" style="padding-right:10px"><img src="assets/payments-24.svg" width="24" height="24" alt=""><p>743522084589</p></div></div>
+      </div>
+      <div>
+        <p class="ro-title">PRINT RECEIPT</p>
+        <div class="ro-card pl">
+          <div class="ro-row item bb">
+            <div style="display:flex;gap:5px;align-items:center;padding-right:16px">
+              <div class="ro-lead"><img src="assets/print-white.svg" width="24" height="24" alt=""><p class="lh13">Sale</p></div>
+              <div class="fiscal">Fiscal</div>
+            </div>
+            <div class="sm-btn">Ready to Print</div>
+          </div>
+          <div class="ro-row item bb">
+            <div class="ro-lead"><img src="assets/print-white.svg" width="24" height="24" alt=""><p>Reprint Receipt</p></div>
+            <div class="sm-btn">Not Printed</div>
+          </div>
+          <div class="ro-row item">
+            <div class="ro-lead"><img src="assets/print-white.svg" width="24" height="24" alt=""><p>[Test] Gift Receipt</p></div>
+            <div class="sm-btn">Not Printed</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="ro-title">Email RECEIPT</p>
+        <div class="ro-card pl py"><div class="ro-row pr24">
+          <div class="ro-lead"><img src="assets/mail.svg" width="24" height="24" alt=""><p>Email Receipt</p></div>
+          <div class="sm-btn">Not Printed</div>
+        </div></div>
+      </div>
+      <div>
+        <p class="ro-title">PRINT Invoice</p>
+        <div class="ro-card pl"><div class="ro-row item">
+          <div class="ro-lead"><img src="assets/print-white.svg" width="24" height="24" alt=""><p>Invoice</p></div>
+          <div class="sm-btn">Not Sent</div>
+        </div></div>
+      </div>
+      <div>
+        <p class="ro-title">CASH DRAWER</p>
+        <div class="ro-card padr16"><div style="display:flex;align-items:center;padding-right:16px">
+          <div class="ro-lead"><img src="assets/point-of-sale.svg" width="24" height="24" alt=""><p class="w150">Open Cash Drawer</p></div>
+        </div></div>
+      </div>
+      <div>
+        <p class="ro-title">TAX FREE</p>
+        <div class="ro-card pl"><div class="ro-row item">
+          <div class="ro-lead"><div class="planet-ic"><img src="assets/planet.png" width="20" height="20" alt=""></div><p class="w150">planet Tax Free</p></div>
+          <div class="sm-btn">Not Printed</div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div></div>
+<script src="app.js?v=5"></script>
+</body>
+</html>

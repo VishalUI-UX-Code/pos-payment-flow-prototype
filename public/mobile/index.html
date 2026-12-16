@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>POS Mobile Flow – Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=6">
+<script>if (/[?&]capture=1(&|$)/.test(location.search)) document.documentElement.classList.add('capture');</script>
+</head>
+<body>
+<div class="device">
+<div class="phone" id="phone">
+
+  <!-- 1. [M] POS Cart (39802:44193) -->
+  <section class="screen cart" id="s-cart">
+    <div class="cart-head">
+      <div class="sb"><div class="sb-time">9:41</div><img src="assets/status-icons.svg" alt=""></div>
+      <div class="cart-nav">
+        <div class="ctl"><img src="assets/menu.svg" alt=""></div>
+        <div class="ctl"><img src="assets/more-horiz.svg" alt=""></div>
+        <div class="ttl">Tap to Select Customer</div>
+      </div>
+      <div class="cart-date">
+        <div class="d"><span>Tuesday</span><span>July 1st 2025</span></div>
+        <button class="btn-total" data-go="payment-method">$680.47</button>
+      </div>
+    </div>
+    <div class="search-bar">
+      <div class="search-input"><img src="assets/search.svg" alt=""><span>Enter or Scan Barcode</span></div>
+      <div class="search-scan"><img src="assets/barcode.svg" alt=""></div>
+    </div>
+    <div class="cart-scroll">
+      <div class="cart-body">
+        <div class="list">
+          <div class="list-head">
+            <div class="l"><b>Carry Out</b><span>XY Retail Test</span></div>
+            <div class="r">3 Items</div>
+          </div>
+          <div class="prod">
+            <img src="assets/product.jpg" alt="">
+            <div class="prod-info tall">
+              <div class="prod-top"><span>PULLOVER</span><span>$226.82</span></div>
+              <div class="prod-meta-row">
+                <div class="prod-meta">
+                  <div class="grp"><span>UPC: GWF00101F003515</span><i>·</i><span class="w">Code: GWF00101_F003515 </span></div>
+                  <div class="grp"><span>Quantity: 1</span><i>·</i><span>Assoc: Admin 120</span><i>·</i><span>Tax Rate: 22%</span></div>
+                </div>
+                <div class="strike">$526.82</div>
+              </div>
+            </div>
+          </div>
+          <div class="prod">
+            <img src="assets/product.jpg" alt="">
+            <div class="prod-info">
+              <div class="prod-top"><span>PULLOVER</span><span>$226.82</span></div>
+              <div class="prod-meta">
+                <div class="grp"><span>UPC: GWF00101F003515</span><i>·</i><span class="w">Code: GWF00101_F003515 </span></div>
+                <div class="grp"><span>Quantity: 1</span><i>·</i><span>Assoc: Admin 120</span><i>·</i><span>Tax Rate: 22%</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="prod">
+            <img src="assets/product.jpg" alt="">
+            <div class="prod-info">
+              <div class="prod-top"><span>PULLOVER</span><span>$226.82</span></div>
+              <div class="prod-meta">
+                <div class="grp"><span>UPC: GWF00101F003515</span><i>·</i><span class="w">Code: GWF00101_F003515 </span></div>
+                <div class="grp"><span>Quantity: 1</span><i>·</i><span>Assoc: Admin 120</span><i>·</i><span>Tax Rate: 22%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cart-body" style="height:724px;overflow:hidden">
+          <div class="sec"><div class="sec-label">SERVICE</div><div class="field"><span class="t link">Add Service</span></div></div>
+          <div class="sec"><div class="sec-label">NOTE</div><div class="field"><span class="t link">Add Note</span></div></div>
+          <div class="sec">
+            <div class="sec-label">DISCOUNTS AND PROMOS</div>
+            <div class="grp-field">
+              <div class="grp-row"><span class="t coupon">Coupon Discount</span><span class="t muted" style="line-height:20px">Applied for 1 item</span></div>
+              <div class="grp-row"><span class="t link add-disc">Add Discount</span><span class="scanbox"><img src="assets/barcode-small.svg" alt=""></span></div>
+            </div>
+          </div>
+          <div class="sec">
+            <div class="sec-label">OMNICHANNEL REASON</div>
+            <div class="field" style="justify-content:space-between"><span class="t">Select Reason</span><img src="assets/chevron-down.svg" width="20" height="20" alt=""></div>
+          </div>
+          <div class="grp-field">
+            <div class="grp-row"><span class="t">Subtotals</span><span class="v">$680.47</span></div>
+            <div class="grp-row"><span class="t">Discounts</span><span class="v">$0.00</span></div>
+            <div class="grp-row"><span class="t">Shipping</span><span class="v">$0.00</span></div>
+            <div class="grp-row"><span class="t muted">***Taxes of $55.47 are included***</span></div>
+            <div class="grp-row"><span class="t">Total</span><span class="v">$680.47</span></div>
+            <div class="grp-row"><span class="t">Paid</span><span class="v">$0.00</span></div>
+            <div class="grp-row"><span class="t">Due</span><span class="v">$680.47</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tabbar">
+      <div class="tabs">
+        <div class="tabs-row">
+          <div class="tab on"><img src="assets/tab-sales.svg" alt=""><span>Sales</span></div>
+          <div class="tab"><img src="assets/tab-returns.svg" alt=""><span>Returns</span></div>
+          <div class="tab"><img src="assets/tab-products.svg" alt=""><span>Products</span></div>
+          <div class="tab"><img src="assets/tab-more.svg" alt=""><span>More</span></div>
+        </div>
+      </div>
+      <div class="home-ind cart"></div>
+    </div>
+  </section>
+
+  <!-- 2. [M] POS Payment Page – Choose Payment Method (39779:1279) -->
+  <section class="screen" id="s-payment-method">
+    <div class="sb"><div class="sb-time">9:41</div><img src="assets/status-icons.svg" alt=""></div>
+    <div class="titlebar">
+      <button class="tb-back" data-back><img src="assets/back.svg" alt=""><span>Back</span></button>
+      <div class="tb-right"><span class="btn-done disabled">Done</span></div>
+      <div class="tb-title">Choose Payment Method</div>
+    </div>
+    <div class="chips">
+      <div class="chip"><img src="assets/cloud.svg" alt=""><span>XY Connect</span></div>
+      <div class="chip"><img src="assets/print.svg" alt=""><span>2</span></div>
+    </div>
+    <div class="pay-main">
+      <div class="due">
+        <div class="due-top"><p class="due-lbl">Payment Due</p><p class="due-amt">$680.47</p></div>
+        <p class="due-sub">Select options below to Pay amount</p>
+      </div>
+      <div class="pay-area">
+        <div class="methods">
+          <p class="methods-lbl">PAYMENT METHODS</p>
+          <div class="mgrid">
+            <div class="mrow">
+              <button class="mtile l" data-go="cash"><img src="assets/payments.svg" alt=""><span>Cash</span></button>
+              <div class="mtile r"><img src="assets/voucher.svg" alt=""><span>Voucher</span></div>
+            </div>
+            <div class="mrow">
+              <div class="mtile l"><img class="adyen" src="assets/adyen.svg" alt=""><span>Adyen</span></div>
+              <div class="mtile r"><div class="nexi-box"><img src="assets/nexi.svg" alt=""></div><span>Nexi</span></div>
+            </div>
+            <div class="mrow">
+              <div class="mtile l"><img src="assets/wire.svg" alt=""><span>Wire Transfer</span></div>
+              <div class="mtile r"><img src="assets/gift.svg" alt=""><span>XY Gift Card</span></div>
+            </div>
+            <div class="mrow last">
+              <div class="mtile l"><img src="assets/external.svg" alt=""><span>External Payment</span></div>
+              <div class="mtile r"><img src="assets/qr.svg" alt=""><span>Pay by QR</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="home-ind solid"></div>
+  </section>
+
+  <!-- 5/6/7. Cash Payment (39779:1365 / 40301:4546 / 39779:1431) -->
+  <section class="screen cash" id="s-cash">
+    <div class="sb"><div class="sb-time">9:41</div><img src="assets/status-icons.svg" alt=""></div>
+    <div class="titlebar">
+      <button class="tb-back" data-back><img src="assets/back.svg" alt=""><span>Back</span></button>
+      <div class="tb-right"><span class="btn-done disabled">Done</span></div>
+      <div class="tb-title off">Cash Payment</div>
+    </div>
+    <div class="chips">
+      <div class="chip"><img src="assets/cloud.svg" alt=""><span>XY Connect</span></div>
+      <div class="chip"><img src="assets/print.svg" alt=""><span>2</span></div>
+    </div>
+    <div class="pay-main">
+      <div class="due">
+        <div class="due-top"><p class="due-lbl">Payment Due</p><p class="due-amt">$680.47</p></div>
+        <p class="due-sub">Select options below to Pay amount</p>
+      </div>
+      <div class="pay-area cash-area" id="cash-area">
+        <div class="cash-col">
+          <div class="cash-form">
+            <div class="inbox"><div class="inrow"><span class="k">Amount</span><span class="v">680.47</span></div></div>
+            <div>
+              <p class="quick-lbl">Quick Amounts</p>
+              <div class="qgrid">
+                <button class="qbtn" data-q="exact">Exact</button>
+                <button class="qbtn" data-q="700">700</button>
+                <button class="qbtn" data-q="750">750</button>
+                <button class="qbtn" data-q="800">800</button>
+                <button class="qbtn" data-q="900">900</button>
+                <button class="qbtn" data-q="1000">1000</button>
+              </div>
+            </div>
+            <div class="inbox">
+              <div class="inrow cashin-row" id="cashin-row"><span class="k">Cash In</span><span class="v ph" id="cashin">Enter Amount</span><i class="caret"></i></div>
+              <div class="inline"></div>
+              <div class="inrow"><span class="k">Change</span><span class="v muted" id="change">0</span></div>
+            </div>
+          </div>
+          <div class="foot-btns">
+            <button class="btn-primary" id="apply">Apply Payment</button>
+            <button class="btn-secondary">Open Cash Drawer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="home-ind solid" id="cash-home"></div>
+    <div class="keypad" id="keypad">
+      <div class="kp-row" style="top:6px">
+        <button class="key w" data-k="1"><span class="n">1</span></button>
+        <button class="key w" data-k="2"><span class="a">ABC</span><span class="n">2</span></button>
+        <button class="key w" data-k="3"><span class="a">DEF</span><span class="n">3</span></button>
+      </div>
+      <div class="kp-row" style="top:59px">
+        <button class="key w" data-k="4"><span class="a">GHI</span><span class="n">4</span></button>
+        <button class="key w" data-k="5"><span class="a">JKL</span><span class="n">5</span></button>
+        <button class="key w" data-k="6"><span class="a">MNO</span><span class="n">6</span></button>
+      </div>
+      <div class="kp-row" style="top:112px">
+        <button class="key w" data-k="7"><span class="a">PQRS</span><span class="n">7</span></button>
+        <button class="key w" data-k="8"><span class="a">TUV</span><span class="n">8</span></button>
+        <button class="key w" data-k="9"><span class="a">WXYZ</span><span class="n">9</span></button>
+      </div>
+      <div class="kp-row" style="top:165px">
+        <div class="key"></div>
+        <button class="key w" data-k="0"><span class="n c">0</span></button>
+        <button class="key del" data-k="del" aria-label="Delete"><img src="assets/key-delete.svg" alt=""></button>
+      </div>
+      <div class="kp-home"></div>
+    </div>
+  </section>
+
+  <!-- 8/9/10. Processing / Creating Receipt / Printing (39779:1500 / 1571 / 1642) -->
+  <section class="screen" id="s-proc">
+    <div class="sb"><div class="sb-time">9:41</div><img src="assets/status-icons.svg" alt=""></div>
+    <div class="titlebar">
+      <button class="tb-back" data-back><img src="assets/back.svg" alt=""><span>Back</span></button>
+      <div class="tb-right"><span class="btn-done disabled">Done</span></div>
+      <div class="tb-title off">Cash Payment</div>
+    </div>
+    <div class="chips">
+      <div class="chip"><img src="assets/cloud.svg" alt=""><span>XY Connect</span></div>
+      <div class="chip"><img src="assets/print.svg" alt=""><span>2</span></div>
+    </div>
+    <div class="pay-main">
+      <div class="due">
+        <div class="due-top"><p class="due-lbl">Payment Due</p><p class="due-amt">$680.47</p></div>
+        <p class="due-sub">Select options below to Pay amount</p>
+      </div>
+      <div class="proc-area">
+        <div class="proc-col">
+          <div class="cash-form">
+            <div class="inbox"><div class="inrow"><span class="k">Amount</span><span class="v">680.47</span></div></div>
+            <div>
+              <p class="quick-lbl">Quick Amounts</p>
+              <div class="qgrid">
+                <div class="qbtn">Exact</div><div class="qbtn">700</div><div class="qbtn">750</div>
+                <div class="qbtn">800</div><div class="qbtn">900</div><div class="qbtn">1000</div>
+              </div>
+            </div>
+            <div class="inbox">
+              <div class="inrow"><span class="k">Cash In</span><span class="v reg" id="proc-cashin">800</span></div>
+              <div class="inline"></div>
+              <div class="inrow"><span class="k">Change</span><span class="v" id="proc-change">119.53</span></div>
+            </div>
+          </div>
+          <div class="loader-wrap">
+            <div class="loader s1" id="loader" role="img" aria-label="Loading">
+              <div class="ld-track"><img class="t-a" src="assets/loader-track.png" alt=""><img class="t-b" src="assets/loader-track-3.png" alt=""></div>
+              <div class="ld-ind"><i><img class="i-a" src="assets/loader-indicator.png" alt=""><img class="i-b" src="assets/loader-indicator-2.png" alt=""></i></div>
+            </div>
+            <p class="loader-msg" id="proc-msg">Processing Payment....</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="home-ind h24"></div>
+  </section>
+
+  <!-- 11. [M] View Confirmation Page – Receipt Options (39779:1713) -->
+  <section class="screen" id="s-receipt-options">
+    <div class="sb"><div class="sb-time">9:41</div><img src="assets/status-icons.svg" alt=""></div>
+    <div class="titlebar">
+      <div class="tb-left"><img src="assets/menu.svg" alt=""></div>
+      <div class="tb-right"><button class="btn-done" data-go="cart">Done</button></div>
+      <div class="tb-title">Receipt Options</div>
+    </div>
+    <div class="chips">
+      <div class="chip"><img src="assets/cloud.svg" alt=""><span>XY Connect</span></div>
+      <div class="chip"><img src="assets/print.svg" alt=""><span>2</span></div>
+    </div>
+    <div class="alert-due"><div><b>Amount Due to Customer</b><strong id="ro-due">$119.53</strong></div></div>
+    <div class="ro-scroll">
+      <div class="ro-list">
+        <div>
+          <p class="ro-lbl">Order Summary</p>
+          <div class="ro-box">
+            <div class="ro-item l20"><img src="assets/receipt.svg" alt=""><span>Sale #6345274622</span></div>
+            <span class="pill blue">View</span>
+          </div>
+        </div>
+        <div>
+          <p class="ro-lbl">Payment Reference NUmber</p>
+          <div class="ro-box h48"><div class="ro-item"><img src="assets/payments-white.svg" alt=""><span>743522084589</span></div></div>
+        </div>
+        <div>
+          <p class="ro-lbl">PRINT RECEIPT</p>
+          <div class="ro-box multi">
+            <div class="ro-sub h48"><div class="ro-item" style="gap:5px"><span class="ro-item"><img src="assets/print-white.svg" alt=""><span>Sale</span></span><span class="fiscal">Fiscal</span></div></div>
+            <div class="ro-sub"><div class="ro-item"><img src="assets/print-white.svg" alt=""><span>Reprint Receipt</span></div><span class="pill">Not Printed</span></div>
+            <div class="ro-sub"><div class="ro-item"><img src="assets/print-white.svg" alt=""><span>[Test] Gift Receipt</span></div><span class="pill">Not Printed</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="ro-lbl">Email RECEIPT</p>
+          <div class="ro-box"><div class="ro-item"><img src="assets/mail.svg" alt=""><span>Email Receipt</span></div><span class="pill">Not Printed</span></div>
+        </div>
+        <div>
+          <p class="ro-lbl">PRINT Invoice</p>
+          <div class="ro-box"><div class="ro-item"><img src="assets/print-white.svg" alt=""><span>Invoice</span></div><span class="pill">Not Sent</span></div>
+        </div>
+        <div>
+          <p class="ro-lbl">CASH DRAWER</p>
+          <div class="ro-box h48 top"><div class="ro-item"><img src="assets/point-of-sale.svg" alt=""><span>Open Cash Drawer</span></div></div>
+        </div>
+        <div>
+          <p class="ro-lbl">TAX FREE</p>
+          <div class="ro-box"><div class="ro-item" style="line-height:17px"><span class="planet-box"><img src="assets/planet.png" alt=""></span><span>planet Tax Free</span></div><span class="pill px12">Not Printed</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="home-ind h24"></div>
+  </section>
+
+
+</div>
+</div>
+<script src="app.js?v=6"></script>
+</body>
+</html>
