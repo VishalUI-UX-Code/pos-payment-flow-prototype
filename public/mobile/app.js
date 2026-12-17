@@ -26,6 +26,11 @@
   var autoFlow = false;      // loaders auto-advance only when started from "Apply Payment"
   var procTimer = null;
   var loaderTimer = null, loaderFrame = 0;
+  var CAPTIONS = {
+    'cart': 'Cart', 'payment-method': 'Choose payment method', 'cash': 'Cash', 'cash-keypad': 'Cash – keypad',
+    'cash-800': 'Cash – $800 received', 'processing': 'Processing payment', 'receipt-creating': 'Creating receipt',
+    'printing': 'Printing receipt', 'receipt-options': 'Receipt options'
+  };
 
   function startLoader() {
     var el = $('#loader');
@@ -33,10 +38,10 @@
     loaderFrame = 0;
     el.className = 'loader s1';
     if (CAPTURE) return;            // frozen at state 1
-    loaderTimer = setInterval(function () {   // Figma state=1 -> 2 -> 3 -> 4, ~120ms each
+    loaderTimer = setInterval(function () {   // Figma state=1 -> 2 -> 3 -> 4, ~180ms each
       loaderFrame = (loaderFrame + 1) % 4;
       el.className = 'loader s' + (loaderFrame + 1);
-    }, 120);
+    }, 180);
   }
   function stopLoader() { clearInterval(loaderTimer); loaderTimer = null; }
 
@@ -78,6 +83,8 @@
 
   function render() {
     var r = current();
+    var cap = document.getElementById('caption');   // label under the iPhone mockup
+    if (cap) cap.innerHTML = '<b>XY POS</b> · ' + (CAPTIONS[r] || r);
     clearTimeout(procTimer);
     if (!PROC[r]) stopLoader();
     $('#phone').classList.toggle('tall', r === 'cart');   // capture: cart frame is 390x1482

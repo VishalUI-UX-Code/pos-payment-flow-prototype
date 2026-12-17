@@ -1,0 +1,130 @@
+/* Shared iPhone 15 Pro–style device mockup for the phone prototypes (/phone/, /mobile/).
+   No device mockup exists in the Figma file or its libraries, so this is drawn in CSS around the 390x844 screen.
+
+   Markup:
+   <div class="iphone-stage">
+     <div class="iphone-fit">                       sized to the scaled device (JS sets --iphone-scale)
+       <div class="iphone">                         titanium bezel, 414x868
+         <span class="iphone-btn action"></span> <span class="iphone-btn vol-up"></span>
+         <span class="iphone-btn vol-down"></span> <span class="iphone-btn power"></span>
+         <div class="iphone-screen"> …app… <div class="iphone-island"></div></div>
+       </div>
+     </div>
+     <div class="iphone-foot"><p class="iphone-caption">Screen</p> …</div>
+   </div>
+   ?capture=1 (html.capture): no mockup, the frame alone at (0,0). <=430px wide: no mockup, screen fills the window. */
+
+:root {
+  --iphone-scale: 1;
+  --iphone-bezel: 12px;
+  --iphone-w: calc(390px + 2 * var(--iphone-bezel));   /* 414 */
+  --iphone-h: calc(844px + 2 * var(--iphone-bezel));   /* 868 */
+  --iphone-page: #1e1e1e;
+}
+
+.iphone-stage {
+  position: fixed; inset: 0; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+  background: var(--iphone-page);
+}
+
+/* Layout box of the scaled device: transform doesn't change layout, so this box carries the scaled size */
+.iphone-fit {
+  position: relative; flex: none;
+  width: calc(var(--iphone-w) * var(--iphone-scale));
+  height: calc(var(--iphone-h) * var(--iphone-scale));
+}
+
+.iphone {
+  position: absolute; left: 0; top: 0;
+  width: var(--iphone-w); height: var(--iphone-h);
+  padding: var(--iphone-bezel);
+  border-radius: 55px;
+  transform: scale(var(--iphone-scale)); transform-origin: 0 0;
+  /* black glass border inside a thin brushed-titanium band */
+  background: #050505;
+  box-shadow:
+    0 0 0 1.5px #5b5a57,                 /* titanium band */
+    0 0 0 3px #2c2b29,                   /* band shadow side */
+    inset 0 0 0 1px #1a1a1a,             /* glass edge */
+    inset 0 0 0 2px #000,
+    0 2px 0 3px rgba(255,255,255,.06),   /* top light catch */
+    0 40px 90px rgba(0,0,0,.6),
+    0 12px 30px rgba(0,0,0,.45);
+}
+/* polished edge highlight around the band */
+.iphone::before {
+  content: ""; position: absolute; inset: -3px; border-radius: 58px; pointer-events: none;
+  background: linear-gradient(145deg, rgba(255,255,255,.28), rgba(255,255,255,0) 22%, rgba(255,255,255,0) 78%, rgba(255,255,255,.18));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  padding: 1.5px;
+}
+
+/* side buttons (titanium) */
+.iphone-btn {
+  position: absolute; width: 4px; border-radius: 2px;
+  background: linear-gradient(90deg, #3a3936, #6d6b67 45%, #45443f);
+  box-shadow: 0 0 0 .5px #1b1b1a;
+}
+.iphone-btn.action   { left: -6px;  top: 168px; height: 34px; border-radius: 2px 0 0 2px; }
+.iphone-btn.vol-up   { left: -6px;  top: 236px; height: 62px; border-radius: 2px 0 0 2px; }
+.iphone-btn.vol-down { left: -6px;  top: 312px; height: 62px; border-radius: 2px 0 0 2px; }
+.iphone-btn.power    { right: -6px; top: 262px; height: 98px; border-radius: 0 2px 2px 0; }
+
+.iphone-screen {
+  position: relative; width: 390px; height: 844px;
+  border-radius: 47px; overflow: hidden; isolation: isolate;
+  background: #000;
+  transform: translateZ(0);   /* clip children (incl. transformed ones) to the radius */
+}
+
+/* Dynamic Island, drawn over the status bar like the real device */
+.iphone-island {
+  position: absolute; left: 50%; top: 11px; z-index: 1000;
+  width: 126px; height: 37px; margin-left: -63px; border-radius: 19px;
+  background: #000; pointer-events: none;
+}
+.iphone-island::after { /* front camera lens */
+  content: ""; position: absolute; right: 22px; top: 50%; width: 11px; height: 11px; margin-top: -5.5px;
+  border-radius: 50%; background: radial-gradient(circle at 35% 35%, #2b3343 0 25%, #0d1018 60%, #06070a);
+}
+
+/* Caption + prototype controls under the device (outside the phone) */
+.iphone-foot {
+  flex: none; height: 36px; display: flex; align-items: center; justify-content: center; gap: 12px;
+  font: 13px/18px system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; font-synthesis: none;
+  letter-spacing: 0; color: #9a9a9a; -webkit-font-smoothing: antialiased;
+}
+.iphone-caption { white-space: nowrap; }
+.iphone-caption b { font-weight: 590; color: #e5e5e5; }
+.iphone-pill {
+  height: 32px; padding: 0 14px; border-radius: 16px; border: 1px solid #ffffff26;
+  background: #2c2c2e; color: #f5f5f5; font: inherit; font-weight: 510; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  transition: background-color 120ms ease, opacity 150ms ease;
+}
+.iphone-pill:hover { background: #3a3a3c; }
+.iphone-pill:active { background: #48484a; }
+.iphone-pill:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
+.iphone-pill[hidden] { display: none; }
+
+/* ---------- small windows: drop the mockup, the app fills the screen ---------- */
+@media (max-width: 430px) {
+  .iphone-stage { display: block; background: #000; }
+  .iphone-fit { width: 100vw; height: 100vh; height: 100dvh; }
+  .iphone { position: static; width: 100%; height: 100%; padding: 0; border-radius: 0; box-shadow: none; transform: none; background: none; }
+  .iphone::before, .iphone-btn, .iphone-island { display: none; }
+  .iphone-screen { width: 100%; height: 100%; border-radius: 0; }
+  .iphone-foot { position: fixed; left: 0; right: 0; bottom: 104px; height: auto; z-index: 2000; pointer-events: none; }
+  .iphone-caption { display: none; }
+  .iphone-pill { pointer-events: auto; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+}
+
+/* ---------- capture mode: the Figma frame alone, 390x844 at (0,0), its own 44px corners on #444 ---------- */
+html.capture, html.capture body { background: #444; }
+html.capture .iphone-stage { display: block; background: #444; }
+html.capture .iphone-fit { width: auto; height: auto; }
+html.capture .iphone { position: static; width: auto; height: auto; padding: 0; border-radius: 0; box-shadow: none; transform: none; background: none; }
+html.capture .iphone::before, html.capture .iphone-btn, html.capture .iphone-island, html.capture .iphone-foot { display: none; }
+html.capture .iphone-screen { border-radius: 44px; transform: none; }

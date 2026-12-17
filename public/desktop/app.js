@@ -73,7 +73,7 @@
   var NEXT = { 'processing': 'receipt-creating', 'receipt-creating': 'printing', 'printing': 'receipt-options' };
   var timer = null;
 
-  /* ---------- gradient-loader: Figma states 1→2→3→4, ~120ms each ---------- */
+  /* ---------- gradient-loader: Figma states 1→2→3→4, ~180ms each ---------- */
   var loaderEl = document.getElementById('gloader');
   var loaderTick = null, loaderState = 1;
   function setLoader(on) {
@@ -84,7 +84,7 @@
       loaderTick = setInterval(function () {
         loaderState = loaderState % 4 + 1;
         loaderEl.setAttribute('data-state', String(loaderState));
-      }, 120);
+      }, 180);
     }
   }
 
@@ -157,16 +157,18 @@
 
   window.addEventListener('hashchange', route);
 
-  /* ---------- Scale to fit (1:1 at >= 1440px) ---------- */
+  /* ---------- Fill the window ----------
+     Zoom s <= 1 so the logical canvas is >= 1024 wide and >= 1076 tall (tallest Figma frame);
+     the canvas then takes the whole window (logical size = window / s): no side bars, no
+     scrolling. At a 1440x1076 window this is exactly the Figma frame. */
   var inner = document.getElementById('stageInner');
   function fit() {
     if (CAPTURE) return;
-    var vw = document.documentElement.clientWidth;
-    var s = Math.min(1, vw / 1440);
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var s = Math.min(1, vw / 1024, vh / 1076);
+    inner.style.setProperty('--lw', (vw / s) + 'px');
+    inner.style.setProperty('--lh', (vh / s) + 'px');
     inner.style.transform = s < 1 ? 'scale(' + s + ')' : '';
-    var active = document.querySelector('.screen.active');
-    var h = active ? active.offsetHeight : 0;
-    inner.parentNode.style.height = s < 1 ? (h * s) + 'px' : '';
   }
   window.addEventListener('resize', fit);
 

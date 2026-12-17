@@ -1,19 +1,23 @@
-# POS Payment Flow Prototype
+# XY POS Prototype
 
-Clickable HTML/CSS/JS prototype of the **POS Payment Flow (Cart Items + Order Summary)** from the POS Works Figma file, in desktop (1440 × 1024) and mobile (390 × 844) versions.
+Clickable HTML/CSS/JS prototypes built 1:1 from the POS Works Figma file. The site opens on the desktop POS homepage. A floating settings button at the bottom left switches between the **Desktop** and **Phone** versions of the screen you're on.
 
-- `public/desktop/`: Cart → Choose Payment Method → Cash Payment → Processing → Creating Receipt → Printing → Receipt Options
-- `public/mobile/`: the same flow, plus a number keypad for Cash In
+| Path | What it is |
+|---|---|
+| `/home/` | Desktop POS homepage. The ⇄ button opens the "Switch to" environment menu, and choosing Clienteling opens it in a new tab. |
+| `/clienteling/` | The Clienteling new-tab page: an "Opening Clienteling" loader, then the Clienteling home (a 390px mobile UI centred on desktop). |
+| `/phone/` | Phone POS app in an iPhone mockup: Home → ⇄ → Switch to sheet → Opening → Clienteling. |
+| `/desktop/` | Desktop payment flow: Cart → Payment → Cash → loaders → Receipt Options. |
+| `/mobile/` | Phone payment flow, in the same iPhone mockup. |
+| `/all.html` | Links to every prototype. |
 
-Each screen has its own URL hash (for example `#cash-800` or `#receipt-options`). Add `?capture=1` to render a screen at its exact Figma frame size with animations turned off.
+Each screen has its own hash, for example `/phone/#switch-env` or `/desktop/#cash-800`. Add `?capture=1` to render a screen at its exact Figma frame size, with no mockup, no animation and no settings button.
 
 ## Run locally
 
 ```bash
-cd public && python3 -m http.server 5173
+python3 -m http.server 5173 --directory public
 ```
-
-Then open http://localhost:5173/.
 
 ## Deploy
 
@@ -23,4 +27,4 @@ Static assets on Cloudflare Workers:
 npx wrangler deploy
 ```
 
-Text rendering is tuned for SF Pro in Chrome on macOS.
+Text rendering is tuned for SF Pro in Chrome on macOS. The Clienteling brand font (GA) is substituted with Jost.

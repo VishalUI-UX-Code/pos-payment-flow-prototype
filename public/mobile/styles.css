@@ -33,45 +33,20 @@
 html, body { height: 100%; }
 body {
   font-family: var(--font);
-  background: #2b2b2e;
+  background: var(--iphone-page, #1e1e1e);
   color: var(--primary-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   /* Chrome fakes bold on the variable system font for weights 501-599 (510/590 rendered too heavy);
      the real wght axis is used once synthesis is off. */
   font-synthesis: none;
-  display: flex;
-  min-height: 100vh;
-  padding: 24px;
-  overflow: auto;
 }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: inherit; }
 img { display: block; }
 p { white-space: nowrap; }
 
-/* ---------- device frame ---------- */
-.device {
-  padding: 12px;
-  border-radius: 56px;
-  background: #000;
-  box-shadow: 0 0 0 2px #3a3a3c, 0 30px 80px rgba(0,0,0,.55);
-  margin: auto; /* centers, but stays scrollable when the window is shorter than the device */
-  flex-shrink: 0;
-}
-.phone {
-  position: relative;
-  width: 390px;
-  height: 844px;
-  border-radius: 44px;
-  overflow: hidden;
-  background: var(--bg);
-  isolation: isolate;
-}
-@media (max-width: 430px) {
-  body { background: var(--bg); display: block; overflow: hidden; min-height: 0; padding: 0; }
-  .device { padding: 0; margin: 0; border-radius: 0; box-shadow: none; background: none; }
-  .phone { width: 100vw; height: 100vh; height: 100dvh; border-radius: 0; }
-}
+/* ---------- device: shared iPhone mockup (/shared/iphone.css); .phone is its 390x844 screen ---------- */
+.phone { background: var(--bg); }
 
 .screen { position: absolute; inset: 0; display: none; background: var(--bg); overflow: hidden; }
 .screen.active { display: flex; flex-direction: column; }
@@ -361,9 +336,8 @@ button.mtile { text-align: center; }
 
 /* ================= CAPTURE MODE (?capture=1) =================
    Frame rendered at its Figma size, top-left at (0,0), scale 1, no chrome or motion. */
-html.capture, html.capture body { background: #444; }
-html.capture body { display: block; padding: 0; min-height: 0; overflow: hidden; }
-html.capture .device { padding: 0; margin: 0; border-radius: 0; box-shadow: none; background: none; }
+/* mockup removal + #444 corners: /shared/iphone.css */
+html.capture body { overflow: hidden; }
 html.capture .phone { width: 390px; height: 844px; border-radius: 44px; }
 html.capture .phone.tall { height: 1482px; }
 html.capture .cart-scroll { overflow: hidden; padding-bottom: 0; }

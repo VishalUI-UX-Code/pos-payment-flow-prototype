@@ -8,12 +8,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="/shared/iphone.css?v=2">
+<link rel="stylesheet" href="styles.css?v=8">
 <script>if (/[?&]capture=1(&|$)/.test(location.search)) document.documentElement.classList.add('capture');</script>
 </head>
 <body>
-<div class="device">
-<div class="phone" id="phone">
+<div class="iphone-stage">
+<div class="iphone-fit">
+<div class="iphone device">
+  <span class="iphone-btn action"></span><span class="iphone-btn vol-up"></span><span class="iphone-btn vol-down"></span><span class="iphone-btn power"></span>
+<div class="iphone-screen phone" id="phone">
 
   <!-- 1. [M] POS Cart (39802:44193) -->
   <section class="screen cart" id="s-cart">
@@ -332,8 +336,14 @@
   </section>
 
 
+  <div class="iphone-island"></div>
 </div>
 </div>
-<script src="app.js?v=6"></script>
+</div>
+<div class="iphone-foot"><p class="iphone-caption" id="caption"><b>XY POS</b> · Payment flow</p></div>
+</div>
+<script src="/shared/iphone.js?v=1"></script>
+<script src="app.js?v=8"></script>
+<script src="/shared/view-switch.js?v=1"></script>
 </body>
 </html>

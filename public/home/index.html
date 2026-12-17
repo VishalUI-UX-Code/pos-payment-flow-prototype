@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XY POS – Homepage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=block" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+<!-- SVG sprite: Material icons (same family as the XY POS Design System's "groups", "sync_alt", "arrow_outward") -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-groups" viewBox="0 0 24 24"><path d="M12 12.75c1.63 0 3.07.39 4.24.9 1.08.48 1.76 1.56 1.76 2.73V18H6v-1.61c0-1.18.68-2.26 1.76-2.73 1.17-.52 2.61-.91 4.24-.91zM4 13c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm1.13 1.1c-.37-.06-.74-.1-1.13-.1-.99 0-1.93.21-2.78.58C.48 14.9 0 15.62 0 16.43V18h4.5v-1.61c0-.83.23-1.61.63-2.29zM20 13c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm4 3.43c0-.81-.48-1.53-1.22-1.85-.85-.37-1.79-.58-2.78-.58-.39 0-.76.04-1.13.1.4.68.63 1.46.63 2.29V18H24v-1.57zM12 6c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3z" fill="currentColor"/></symbol>
+  <!-- Material "sync_alt": two opposing arrows = switch between POS and Clienteling -->
+  <symbol id="i-switch-env" viewBox="0 0 24 24"><path d="M22 8l-4-4v3H3v2h15v3l4-4zM2 16l4 4v-3h15v-2H6v-3l-4 4z" fill="currentColor"/></symbol>
+  <symbol id="i-outward" viewBox="0 0 24 24"><path d="M6.4 18 5 16.6 14.6 7H6V5h12v12h-2V8.4L6.4 18z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="stage"><div class="stage-inner" id="stageInner">
+
+<!-- ================= HOMEPAGE ================= -->
+<div class="screen" id="screen-home">
+  <!-- 1st Section: toolbar + status bar -->
+  <header class="top">
+    <div class="toolbar">
+      <div class="titlebar">
+        <div class="controls"><button class="icon-btn menu" aria-label="Menu"><img src="assets/imgMenu.svg" width="24" height="24" alt=""></button></div>
+        <h1 class="title">Homepage</h1>
+        <div class="actions" id="toolbarActions">
+          <!-- Switch environment: ⇄ button + "SWITCH TO" popover, Figma 52458:15063 / 52459:15063 -->
+          <div class="switcher-anchor enh">
+            <button class="icon-btn apps-btn" id="appsBtn" aria-label="Switch environment" title="Switch environment" aria-haspopup="menu" aria-expanded="false" aria-controls="appSwitcher">
+              <svg width="24" height="24"><use href="#i-switch-env"/></svg>
+            </button>
+            <div class="switcher" id="appSwitcher" role="menu" aria-label="Switch to" hidden>
+              <p class="sw-head">SWITCH TO</p>
+              <div class="sw-row current" id="swPos" role="menuitem" aria-current="true" aria-label="XY POS, current app: sales, returns &amp; payments" tabindex="-1">
+                <span class="sw-tile pos"><img src="assets/menu-pos.svg" width="24" height="24" alt=""></span>
+                <span class="sw-text"><span class="sw-title">XY POS</span><span class="sw-sub">Sales, returns &amp; payments</span></span>
+                <img class="sw-trail" src="assets/menu-check.svg" width="22" height="22" alt="">
+              </div>
+              <a class="sw-row" role="menuitem" href="/clienteling/" target="xy-clienteling" id="swClienteling" aria-label="Clienteling: customer profiles, wishlists &amp; outreach (opens in a new tab)">
+                <span class="sw-tile cl"><img src="assets/menu-groups.svg" width="22" height="22" alt=""></span>
+                <span class="sw-text"><span class="sw-title">Clienteling</span><span class="sw-sub">Customer profiles, wishlists &amp; outreach</span></span>
+              </a>
+            </div>
+          </div>
+          <button class="icon-btn bell" aria-label="Notifications, 10 unread">
+            <img class="bell-glyph" src="assets/imgGroup427319612.svg" alt="">
+            <span class="badge">10</span>
+          </button>
+          <button class="icon-btn more" aria-label="More"><img src="assets/imgMoreHoriz.svg" width="32" height="32" alt=""></button>
+        </div>
+      </div>
+    </div>
+    <div class="statusbar">
+      <div class="conn"><img src="assets/imgCloud.svg" width="24" height="24" alt=""><p>XY Connect</p></div>
+      <div class="conn"><img src="assets/imgPrint.svg" width="24" height="24" alt=""><p>2</p></div>
+    </div>
+  </header>
+
+  <!-- 2nd Section -->
+  <main class="second">
+    <section class="left">
+      <div class="admin">
+        <div class="who">
+          <p class="name">Admin 120</p>
+          <p class="sub">XY Palermo Via Roma</p>
+          <p class="sub">Monday, October 29, 2025</p>
+        </div>
+        <button class="new-bag"><img src="assets/imgLocalMall.svg" width="24" height="24" alt=""><span>New Bag</span></button>
+      </div>
+
+      <div class="lists">
+        <div class="group">
+          <p class="label">Open orders</p>
+          <div class="order-stack">
+            <div class="card">
+              <span class="tile"><img src="assets/imgPauseCircleFilled.svg" width="38" height="38" alt=""></span>
+              <div class="content">
+                <div class="hdr"><p>No name</p><p class="ago">6 days ago</p></div>
+                <p class="mono24">0,00 €</p>
+              </div>
+            </div>
+            <div class="stack1"></div>
+            <div class="stack2"><div></div></div>
+          </div>
+        </div>
+
+        <div class="group">
+          <p class="label">Links</p>
+          <!-- ORIGINAL Links card (Figma 52455:30144) — shown in #baseline -->
+          <div class="card link-orig">
+            <span class="tile"><img src="assets/imgPointOfSale.svg" width="38" height="38" alt=""></span>
+            <div class="content">
+              <div class="hdr"><p>Clienteling</p></div>
+              <p class="sf24">0,00 €</p>
+            </div>
+          </div>
+          <!-- Links card per current Figma (section 52460:36584, Links Container): light card, "CASH DRAWER" -->
+          <div class="card enh link-cash" role="link" tabindex="0" aria-label="Cash drawer">
+            <span class="tile"><img src="assets/imgPointOfSale.svg" width="38" height="38" alt=""></span>
+            <div class="content">
+              <div class="hdr"><p>Cash drawer</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group">
+          <p class="label">Tasks</p>
+          <div class="tasks" id="tasks"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="right">
+      <div class="analytics">
+        <p class="label pad">Analytics</p>
+        <div class="metrics">
+          <div class="metric">
+            <div class="m-top"><div class="m-text"><p class="m-name">Daily Sales</p><p class="m-val">980,99 €</p></div><img src="assets/imgHelpTooltip.svg" width="22" height="22" alt=""></div>
+            <div class="m-chg"><img src="assets/imgSouth.svg" width="18" height="18" alt=""><p><span class="down">2.5%</span>  <span class="per">Yesterday</span></p></div>
+          </div>
+          <div class="m-row" id="metricRows"></div>
+        </div>
+      </div>
+      <img class="divider" src="assets/imgFrame427323425.svg" alt="">
+      <div class="totals">
+        <div class="metric light">
+          <div class="m-top"><div class="m-text"><p class="m-name">Total Consignments</p><p class="m-tot"><span class="mono">140</span> <span class="unit">Orders</span></p></div><img src="assets/imgHelpTooltip1.svg" width="22" height="22" alt=""></div>
+        </div>
+        <div class="metric light">
+          <div class="m-top"><div class="m-text"><p class="m-name">Total Reservation’s</p><p class="m-tot"><span class="mono">240</span> <span class="unit semi">Orders</span></p></div><img src="assets/imgHelpTooltip1.svg" width="22" height="22" alt=""></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+</div></div>
+<script src="app.js?v=4"></script>
+<script src="/shared/view-switch.js?v=1"></script>
+</body>
+</html>

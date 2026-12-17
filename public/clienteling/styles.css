@@ -1,0 +1,216 @@
+/* Clienteling – opened from POS in its own tab.
+   Loader: Figma 52459:15082 (dark, full window). Home: Figma 52464:37752 "Homepage CA" (390x844 mobile UI,
+   shipped as a centred 390px column on desktop/tablet). */
+:root {
+  --dm: "DM Sans", system-ui, sans-serif;
+  /* "GA" is the brand's proprietary font; Jost is the closest geometric (Futura-like) Google Font */
+  --ga: "GA", "Jost", "Futura", system-ui, sans-serif;
+  --sf: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro", "Helvetica Neue", Arial, sans-serif;
+  --text: #000;
+  --tertiary: #767676;
+  --surface: #f2f2f2;
+  --stroke: #d9d9d9;
+  --page: #f2f2f2;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: var(--ga); color: var(--text); background: var(--page);
+  font-synthesis: none; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+img, svg { display: block; max-width: none; flex: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: inherit; }
+a { color: inherit; }
+p { white-space: nowrap; }
+
+.screen { position: fixed; inset: 0; visibility: hidden; opacity: 0; transition: opacity 200ms ease, visibility 0s linear 200ms; }
+.screen.active { visibility: visible; opacity: 1; transition: opacity 200ms ease, visibility 0s; }
+
+/* Capture mode: exact Figma frame, no motion */
+html.capture *, html.capture *::before, html.capture *::after { animation: none !important; transition: none !important; }
+
+/* ================= LOADER ================= */
+#screen-loading {
+  background: #0a0a0a; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--dm); font-variation-settings: "opsz" 14; color: #fafafa;
+}
+.handoff { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.cl-tile {
+  width: 64px; height: 64px; border-radius: 14.222px; background: #6669ff;
+  display: flex; align-items: center; justify-content: center;
+}
+.handoff h1 { margin-top: 20px; font-size: 22px; line-height: normal; font-weight: 600; }
+.handoff .who-line { margin-top: 8px; font-size: 15px; line-height: normal; color: #a3a3a3; }
+.handoff .gloader { margin-top: 36px; }
+.handoff .reassure { margin-top: 36px; width: 300px; font-size: 15px; line-height: 21px; color: #a3a3a3; white-space: normal; }
+.big-btn {
+  margin-top: 24px; width: 240px; height: 44px; border-radius: 8px;
+  background: #262626; border: 1px solid #ffffff1a; color: #fafafa;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 600; line-height: normal; transition: background-color 120ms ease;
+}
+.big-btn:hover { background: #2e2e2e; }
+.big-btn:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
+
+/* gradient-loader (copied from public/home + public/desktop, Figma 39662:15072, states 1–4) */
+.gloader { position: relative; width: 62px; height: 62px; }
+.gloader .track, .gloader .ind { position: absolute; inset: 8.33%; }
+.gloader .track img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gloader .ind img { position: absolute; left: 50%; top: 50%; width: 50%; height: 50%; display: none; }
+.gloader[data-state="1"] .ind { transform: rotate(-90deg); }
+.gloader[data-state="1"] .ind .i1 { display: block; }
+.gloader[data-state="2"] .track { transform: rotate(90deg); }
+.gloader[data-state="2"] .ind .i2 { display: block; }
+.gloader[data-state="3"] .track { transform: rotate(180deg); }
+.gloader[data-state="3"] .ind { transform: rotate(90deg); }
+.gloader[data-state="3"] .ind .i2 { display: block; }
+.gloader[data-state="4"] .track { transform: rotate(-90deg); }
+.gloader[data-state="4"] .ind { transform: rotate(180deg); }
+.gloader[data-state="4"] .ind .i4 { display: block; }
+
+/* ================= CLIENTELING HOME ================= */
+#screen-home { background: var(--page); display: flex; justify-content: center; }
+.app {
+  position: relative; width: 390px; height: 100%; background: #fff;
+  border-left: 1px solid #e5e5e5; border-right: 1px solid #e5e5e5;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+/* content-box 390 + side borders on desktop; the capture frame has no borders */
+.app { box-sizing: content-box; }
+html.capture #screen-home { display: block; background: #fff; }
+html.capture .app { width: 390px; height: 844px; border: 0; }
+
+/* iOS status bar (capture only) */
+.ios-status { display: none; position: absolute; left: 0; top: 0; width: 390px; height: 47px; z-index: 3; pointer-events: none; }
+html.capture .ios-status, html.phone .ios-status { display: block; }
+.ios-back { display: none; }
+.ios-status .time {
+  position: absolute; left: 19px; top: 15px; width: 54px; height: 20px; text-align: center;
+  font-family: "SF Pro Text", var(--sf); font-weight: 600; font-size: 17px; line-height: 22px; letter-spacing: -0.408px;
+  font-feature-settings: "case" 1;
+}
+.ios-status .right { position: absolute; left: 294px; top: 19px; }
+
+/* Header (Figma: pt 60 under the 47px status bar; on desktop the status bar is gone → pt 13) */
+.hdr { flex: none; background: #fff; padding: 13px 10px 8px; }
+html.capture .hdr { padding-top: 60px; }
+.hdr-row { display: flex; align-items: flex-start; justify-content: space-between; }
+.who { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; }
+.welcome { display: flex; align-items: center; gap: 5px; }
+.welcome span { width: 205px; font-family: var(--sf); font-weight: 510; font-size: 22px; line-height: normal; white-space: nowrap; }
+.store { display: flex; align-items: center; justify-content: center; gap: 5px; height: 20px; }
+.store span { font-weight: 300; font-size: 16px; line-height: normal; color: var(--tertiary); white-space: nowrap; }
+.hdr-actions { display: flex; align-items: center; gap: 10px; }
+.ic { position: relative; display: flex; align-items: center; justify-content: center; border-radius: 8px; transition: background-color 120ms ease; }
+.ic:hover { background: var(--surface); }
+.ic:active { background: #e5e5e5; }
+.ic:focus-visible, .welcome:focus-visible, .store:focus-visible, .qa:focus-visible, .view-all:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+.bell { width: 35px; height: 35px; overflow: hidden; }
+.bell .frame { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* bell glyph: 16.667x14.583 + 6.25x4.167 stacked, centred in 35x35; SVGs overflow their boxes by the stroke */
+.bell .v1, .bell .v2 { position: absolute; left: 50%; transform: translateX(-50%); }
+.bell .v1 { top: 8.125px; width: 16.667px; height: 14.583px; }
+.bell .v2 { top: 22.708px; width: 6.25px; height: 4.167px; }
+.bell .v1 img { position: absolute; left: -4.5%; top: -5.14%; width: 109%; height: 110.28%; }
+.bell .v2 img { position: absolute; left: -12%; top: -18%; width: 124%; height: 136%; }
+.search { width: 25px; height: 25px; }
+.welcome:hover span, .store:hover span { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* Scroll area (desktop: scrolls inside the column if the window is short) */
+.scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
+.scroll::-webkit-scrollbar { display: none; }
+
+.quick { display: flex; gap: 10px; padding: 0 10px; margin-top: 14px; }
+.qa {
+  flex: 1 0 0; height: 46px; background: var(--surface); padding: 10px 15px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  transition: background-color 120ms ease;
+}
+.qa:hover { background: #e9e9e9; }
+.qa span { font-size: 8px; line-height: normal; text-transform: uppercase; white-space: nowrap; }
+
+.actions { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+.al-head { display: flex; align-items: center; padding: 0 10px; }
+.al-title { flex: 1 0 0; display: flex; align-items: center; justify-content: space-between; }
+.al-title h2 { font-weight: 500; font-size: 14px; line-height: normal; }
+.view-all { font-size: 12px; line-height: normal; text-decoration: underline; text-underline-position: from-font; white-space: nowrap; }
+
+.carousel {
+  display: flex; gap: 1px; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab;
+}
+.carousel::-webkit-scrollbar { display: none; }
+.carousel.dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.al-card {
+  position: relative; flex: none; width: 180px; height: 168px; padding: 20px; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end; color: #fff;
+  scroll-snap-align: start;
+}
+.al-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.al-card.c4 > img { top: -2.65%; height: 131.49%; object-fit: fill; }
+.al-card .shade { position: absolute; inset: 0; background: linear-gradient(to bottom, #00000000, #000000b3); }
+.al-card p { position: relative; line-height: normal; }
+.al-card .t { font-weight: 500; font-size: 14px; line-height: 18px; }
+.al-card .n { font-weight: 400; font-size: 12px; line-height: 14px; }
+
+/* Bottom navbar, pinned to the bottom of the column */
+.navbar {
+  flex: none; background: #fff; border-top: 1px solid var(--stroke);
+  display: flex; align-items: center; justify-content: center; gap: 40px; padding: 25px 0 30px;
+}
+html.capture .navbar { margin-bottom: -1px; }
+.navbar .ic { width: 25px; height: 25px; }
+.navbar .ic::before { content: ""; position: absolute; inset: -6px; border-radius: 8px; background: transparent; transition: background-color 120ms ease; z-index: -1; }
+.navbar .ic { background: none; isolation: isolate; }
+.navbar .ic:hover::before { background: var(--surface); }
+
+/* Optical nudges: Jost stands in for "GA"; these align its glyphs with the Figma render */
+html.capture .ios-status .time { left: 18px; }
+.qa img { position: relative; top: 1px; }
+.al-title h2 { position: relative; top: 1px; }
+.view-all { position: relative; top: 2px; margin-right: 5px; }
+.store span { letter-spacing: 0.6px; }          /* GA Light is wider-set than Jost Light */
+.al-title h2 { letter-spacing: 0.25px; }
+.welcome span { letter-spacing: 0.2px; }        /* SF Pro "wdth 100" text cut vs Chrome's display cut */
+
+/* ================= PHONE MODE (?device=phone) =================
+   The native Clienteling app on the POS phone: same device frame as public/mobile (wide window),
+   fills the screen at <=430px. iOS status bar with the back-to-app breadcrumb; app-open animation on arrival. */
+html.phone, html.phone body { background: #2b2b2e; }
+html.phone body { display: flex; min-height: 100vh; padding: 24px; overflow: auto; }
+html.phone .screen { position: static; inset: auto; }
+html.phone #screen-loading { display: none; }
+html.phone #screen-home { display: flex; margin: auto; background: none; transition: none; }
+html.phone .device {
+  padding: 12px; border-radius: 56px; background: #000;
+  box-shadow: 0 0 0 2px #3a3a3c, 0 30px 80px rgba(0,0,0,.55); flex-shrink: 0;
+}
+html.phone .phone {
+  position: relative; width: 390px; height: 844px; border-radius: 44px; overflow: hidden;
+  background: #0a0a0a; isolation: isolate;
+}
+html.phone .app { box-sizing: border-box; width: 100%; height: 100%; border: 0; }
+html.phone .hdr { padding-top: 60px; }
+html.phone .ios-status { z-index: 4; }
+html.phone .ios-status .time { display: none; }
+html.phone .ios-back {
+  position: absolute; left: 22px; top: 13px; height: 24px; padding: 0 6px 0 2px;
+  display: flex; align-items: center; gap: 3px; pointer-events: auto;
+  font-family: "SF Pro Text", var(--sf); font-weight: 600; font-size: 12px; line-height: 14px; letter-spacing: -0.08px;
+  color: #0a84ff; border-radius: 6px; -webkit-tap-highlight-color: transparent;
+}
+html.phone .ios-back svg { display: block; }
+html.phone .ios-back:active { opacity: .5; }
+html.phone .ios-back:focus-visible { outline: 2px solid #0a84ff; outline-offset: 1px; }
+html.phone .app-open { animation: cl-app-open 300ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes cl-app-open { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+@media (max-width: 430px) {
+  html.phone, html.phone body { background: #fff; }
+  html.phone body { display: block; padding: 0; min-height: 0; overflow: hidden; }
+  html.phone #screen-home { margin: 0; }
+  html.phone .device { padding: 0; border-radius: 0; box-shadow: none; background: none; }
+  html.phone .phone { width: 100vw; height: 100vh; height: 100dvh; border-radius: 0; }
+}

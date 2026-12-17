@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clienteling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- DM Sans: loader (same as POS). Jost: stand-in for the brand font "GA" (not on Google Fonts). -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Jost:wght@300;400;500&display=block" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=2">
+<!-- ?device=phone: the native Clienteling app on the POS phone (device frame, iOS status bar, no desktop loader) -->
+<script>if (/[?&]device=phone(&|$)/.test(location.search)) document.documentElement.classList.add('phone');</script>
+</head>
+<body>
+
+<!-- ================= LOADER (Figma 52459:15082) ================= -->
+<section class="screen" id="screen-loading" role="dialog" aria-modal="true" aria-labelledby="openTitle">
+  <div class="handoff">
+    <span class="cl-tile"><img src="assets/loader-groups.svg" width="39.111" height="39.111" alt=""></span>
+    <h1 id="openTitle">Opening Clienteling</h1>
+    <p class="who-line">Signed in as Admin 120 · XY Palermo Via Roma</p>
+    <div class="gloader" id="gloader" data-state="1" role="progressbar" aria-label="Loading Clienteling">
+      <div class="track"><img src="assets/loader-track.png" alt=""></div>
+      <div class="ind"><img class="i1" src="assets/loader-ind-1.png" alt=""><img class="i2" src="assets/loader-ind-2.png" alt=""><img class="i4" src="assets/loader-ind-4.png" alt=""></div>
+    </div>
+    <p class="reassure">Your POS stays open in the other tab.</p>
+    <button class="big-btn" id="cancelBtn" type="button">Cancel</button>
+  </div>
+</section>
+
+<!-- ================= CLIENTELING HOME (Figma 52464:37752, 390x844) ================= -->
+<div class="screen" id="screen-home">
+  <div class="app" id="app">
+    <!-- iOS status bar: capture mode + phone mode. In phone mode the time is replaced by the iOS back-to-app breadcrumb. -->
+    <div class="ios-status">
+      <span class="time" aria-hidden="true">9:41</span>
+      <button class="ios-back" id="iosBack" type="button" aria-label="Back to XY POS"><svg width="7" height="11" viewBox="0 0 7 11" aria-hidden="true"><path d="M6 1 1.5 5.5 6 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>XY POS</span></button>
+      <img class="right" src="assets/statusbar-right.svg" width="77.4012" height="13" alt="" aria-hidden="true">
+    </div>
+
+    <header class="hdr">
+      <div class="hdr-row">
+        <div class="who">
+          <button class="welcome" type="button">
+            <span>Welcome, Admin120</span>
+            <img src="assets/next.svg" width="15" height="15" alt="">
+          </button>
+          <button class="store" type="button" aria-label="Store: XY Palermo Via Roma">
+            <span id="storeName">XY Palermo Via Roma</span>
+            <img src="assets/store-chevron.svg" width="15" height="15" alt="">
+          </button>
+        </div>
+        <div class="hdr-actions">
+          <button class="ic bell" type="button" aria-label="Notifications">
+            <img class="frame" src="assets/bell-frame.svg" width="32" height="32" alt="">
+            <span class="v1"><img src="assets/bell-vec1.svg" alt=""></span>
+            <span class="v2"><img src="assets/bell-vec2.svg" alt=""></span>
+          </button>
+          <button class="ic search" type="button" aria-label="Search"><img src="assets/search.svg" width="25" height="25" alt=""></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="scroll">
+      <div class="quick">
+        <button class="qa" type="button">
+          <img src="assets/bag.svg" width="24" height="24" alt="">
+          <span>Shopping bag</span>
+        </button>
+      </div>
+
+      <section class="actions" aria-labelledby="alTitle">
+        <div class="al-head">
+          <div class="al-title"><h2 id="alTitle">ACTION LISTS</h2><img src="assets/chevron-right-20.svg" width="20" height="20" alt=""></div>
+          <a href="#home" class="view-all" onclick="return false">View all</a>
+        </div>
+        <div class="carousel" id="carousel">
+          <div class="al-card"><img src="assets/card1.jpg" alt=""><span class="shade"></span><p class="t">NEW CLIENTS<br>FOLLOW-UP</p><p class="n">12 Clients</p></div>
+          <div class="al-card"><img src="assets/card2.jpg" alt=""><span class="shade"></span><p class="t">EXISTING CLIENTS<br>FOLLOW-UP</p><p class="n">12 Clients</p></div>
+          <div class="al-card"><img src="assets/card3.png" alt=""><span class="shade"></span><p class="t">PROSPECT TO<br>CONVERT</p><p class="n">12 Clients</p></div>
+          <div class="al-card c4"><img src="assets/card4.png" alt=""><span class="shade"></span><p class="t">HAPPY BIRTHDAY</p><p class="n">12 Clients</p></div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="navbar" aria-label="Main">
+      <button class="ic" type="button" aria-label="Home" aria-current="page"><img src="assets/nav-home.svg" width="25" height="25" alt=""></button>
+      <button class="ic" type="button" aria-label="Clients"><img src="assets/nav-clients.svg" width="25" height="25" alt=""></button>
+      <button class="ic" type="button" aria-label="Catalogue"><img src="assets/nav-book.svg" width="25" height="25" alt=""></button>
+    </nav>
+  </div>
+</div>
+
+<script src="app.js?v=2"></script>
+<script src="/shared/view-switch.js?v=1"></script>
+</body>
+</html>
