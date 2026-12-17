@@ -1,0 +1,32 @@
+/* QA colours for the phone POS app, matched to the live dev Home screen. The Clienteling app screen,
+   the iOS status bar, the iPhone frame and the Clienteling indigo tile keep their Design colours. */
+html.xy-qa {
+  --bg: var(--qa-app);
+  --secondary: var(--qa-nav);
+  --fg: var(--qa-text);
+  --muted: var(--qa-text-2);
+  --border: var(--qa-divider);
+  --tile: var(--qa-pill);
+  --card: var(--qa-pod);
+  --blue-500: var(--qa-link);
+}
+html.xy-qa .ph-btn.blue { background: var(--qa-button); color: var(--qa-link); }
+html.xy-qa .ph-btn.blue:active { background: #26262a; }
+html.xy-qa .ph-card, html.xy-qa .ph-task { box-shadow: var(--qa-pod-shadow); }
+html.xy-qa .ph-cic, html.xy-qa .ph-tic:not(.bare) { background: var(--qa-pod-icon); }
+html.xy-qa .ph-stat { background: var(--qa-panel); }
+html.xy-qa .ph-chip:active { background: #2e3037; }
+/* "SWITCH TO" bottom sheet */
+html.xy-qa .sheet { background: var(--qa-panel); }
+html.xy-qa .env.current { background: var(--qa-row); }
+html.xy-qa .cancel { background: var(--qa-row); border-color: var(--qa-divider); color: var(--qa-text); }   /* same as the XY POS row */
+html.xy-qa .cancel:active { background: var(--qa-row-hover); }
+
+/* Icons with baked-in colours → recoloured copies in assets/qa/ */
+html.xy-qa img[src="assets/switch-env-active.svg"] { content: url(assets/qa/switch-env-active.svg); }
+html.xy-qa img[src="assets/cloud.svg"] { content: url(assets/qa/cloud.svg); }
+html.xy-qa img[src="assets/print.svg"] { content: url(assets/qa/print.svg); }
+html.xy-qa img[src="assets/point-of-sale.svg"] { content: url(assets/qa/point-of-sale.svg); }
+html.xy-qa img[src="assets/sheet-pos.svg"] { content: url(assets/qa/sheet-pos.svg); }
+html.xy-qa img[src="assets/sheet-check.svg"] { content: url(assets/qa/sheet-check.svg); }
+html.xy-qa img[src="assets/local-mall.svg"] { content: url(assets/qa/local-mall.svg); }

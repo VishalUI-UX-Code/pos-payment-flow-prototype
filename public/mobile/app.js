@@ -38,10 +38,10 @@
     loaderFrame = 0;
     el.className = 'loader s1';
     if (CAPTURE) return;            // frozen at state 1
-    loaderTimer = setInterval(function () {   // Figma state=1 -> 2 -> 3 -> 4, ~180ms each
+    loaderTimer = setInterval(function () {   // Figma state=1 -> 2 -> 3 -> 4, ~320ms each
       loaderFrame = (loaderFrame + 1) % 4;
       el.className = 'loader s' + (loaderFrame + 1);
-    }, 180);
+    }, 320);
   }
   function stopLoader() { clearInterval(loaderTimer); loaderTimer = null; }
 

@@ -73,7 +73,7 @@
   var NEXT = { 'processing': 'receipt-creating', 'receipt-creating': 'printing', 'printing': 'receipt-options' };
   var timer = null;
 
-  /* ---------- gradient-loader: Figma states 1→2→3→4, ~180ms each ---------- */
+  /* ---------- gradient-loader: Figma states 1→2→3→4, ~320ms each ---------- */
   var loaderEl = document.getElementById('gloader');
   var loaderTick = null, loaderState = 1;
   function setLoader(on) {
@@ -84,7 +84,7 @@
       loaderTick = setInterval(function () {
         loaderState = loaderState % 4 + 1;
         loaderEl.setAttribute('data-state', String(loaderState));
-      }, 180);
+      }, 320);
     }
   }
 

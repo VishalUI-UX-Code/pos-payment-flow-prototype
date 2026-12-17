@@ -1,0 +1,27 @@
+/* QA version: the POS change-environment flow in the colours of the live POS dev app
+   (stylistdev.xyretail.com, Home screen, measured from the signed-in app's computed styles).
+   Everything is scoped under html.xy-qa (set by /shared/version.js), so Design renders exactly as before.
+   Page overrides live in <page>/theme-qa.css and only use these tokens. */
+html.xy-qa {
+  --qa-app: #0c0c0f;          /* page background as seen: .page #1d1d26 under the 60% black home layer */
+  --qa-nav: #393a3d;          /* .navbar (title bar) */
+  --qa-chrome: #3c3d3e;       /* .xy-status-bar band */
+  --qa-pill: #24262c;         /* .xy-status-bar-label (XY Connect / printer pills), radius 5 */
+  --qa-panel: #24252d;        /* .xy-store-stats-card (Daily Sales, WTD, MTD…), radius 5 */
+  --qa-button: #1c1c1f;       /* .xy-top-main-btn (New Bag), radius 10 */
+  --qa-row: #393a3d;          /* selected / pressed rows */
+  --qa-row-hover: #45464b;
+  --qa-divider: #ffffff1a;    /* hairlines */
+  --qa-section-line: #ffffff66; /* .xy-col-header underline */
+  --qa-link: #409cff;         /* New Bag text + icon, links, interactive text */
+  --qa-green: #30db5b;        /* .mdi-cash-register and success */
+  --qa-red: #ff453a;
+  --qa-badge: #ff6961;        /* .notification-menu-badge */
+  --qa-text: #ffffff;
+  --qa-text-2: #8e8e93;       /* store / date */
+  --qa-pod: #c7c7cc;          /* .xy-pod light cards, radius 10, shadow 0 2px 0 #000 */
+  --qa-pod-hover: #d1d1d6;
+  --qa-pod-icon: #f8f8f9;     /* .xy-icon tile inside pods, radius 8 */
+  --qa-pod-title: #1c1c1e;    /* .xy-home-pod-title */
+  --qa-pod-shadow: 0 2px 0 #000;
+}

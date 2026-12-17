@@ -11,7 +11,7 @@
     'opening': '<b>XY POS</b> · Opening Clienteling…',
     'clienteling': '<b>Clienteling</b> · opened from XY POS'
   };
-  var OPEN_MS = 900, LOADER_MS = 180, SWITCH_MS = 300;
+  var OPEN_MS = 900, LOADER_MS = 320, SWITCH_MS = 300;
 
   var $ = function (s) { return document.querySelector(s); };
   var home = $('#s-home'), cl = $('#s-clienteling');
@@ -35,7 +35,7 @@
   }
   var app = function (r) { return r === 'clienteling' ? 'cl' : 'pos'; };
 
-  /* ---------- gradient loader in the Clienteling row: states 1→4, 180ms each ---------- */
+  /* ---------- gradient loader in the Clienteling row: states 1→4, 320ms each ---------- */
   function spinner(on) {
     clearInterval(spinTimer); spinTimer = null;
     var s = 1; spin.className = 'spin s1';

@@ -48,11 +48,12 @@
   var CL_URL = '/clienteling/', CL_NAME = 'xy-clienteling';
   function launchClienteling() {
     // Look the named tab up first so an already-open Clienteling is focused, not reloaded (keeps its state).
+    var url = window.xyKeepVersion ? window.xyKeepVersion(CL_URL) : CL_URL;   // keep ?version=qa
     var w = window.open('', CL_NAME);
-    if (!w) { location.href = CL_URL; return null; }   // popup blocked → open in this tab
+    if (!w) { location.href = url; return null; }      // popup blocked → open in this tab
     var needsNav;
     try { needsNav = w.location.pathname.indexOf(CL_URL) !== 0; } catch (e) { needsNav = true; }
-    if (needsNav) w.location.replace(CL_URL);           // new (about:blank) tab, or tab that left Clienteling
+    if (needsNav) w.location.replace(url);           // new (about:blank) tab, or tab that left Clienteling
     try { w.focus(); } catch (e) {}
     return w;
   }
@@ -73,6 +74,7 @@
   var swPos = document.getElementById('swPos');
   var swCl = document.getElementById('swClienteling');
   var ROWS = [swPos, swCl];
+  if (window.xyKeepVersion) swCl.setAttribute('href', window.xyKeepVersion(swCl.getAttribute('href')));
   function setSwitcher(open, fromHash) {
     sw.hidden = !open;
     appsBtn.setAttribute('aria-expanded', String(open));

@@ -1,0 +1,41 @@
+/* QA colours for the desktop POS homepage, matched to the live dev Home screen. Layout untouched. */
+html.xy-qa {
+  --bg: var(--qa-app);
+  --secondary: var(--qa-chrome);
+  --card: var(--qa-panel);
+  --card-hover: #2b2c35;
+  --border: var(--qa-divider);
+  --input50: var(--qa-pill);
+  --primary-text: var(--qa-text);
+  --secondary-text: var(--qa-text-2);
+  --light-card: var(--qa-pod);
+  --blue500: var(--qa-link);
+  --green500: var(--qa-green);
+  --red500: var(--qa-red);
+}
+html.xy-qa .toolbar { background: var(--qa-nav); border-bottom-color: var(--qa-divider); }
+html.xy-qa .statusbar { background: var(--qa-chrome); }
+html.xy-qa .label { color: var(--qa-text); }
+/* New Bag: live .xy-top-main-btn = dark button with blue label */
+html.xy-qa .new-bag { background: var(--qa-button); color: var(--qa-link); }
+html.xy-qa .new-bag:hover { background: #26262a; }
+/* Light pods */
+html.xy-qa .card { box-shadow: var(--qa-pod-shadow); }
+html.xy-qa .card:hover { background: var(--qa-pod-hover); }
+html.xy-qa .card .tile { background: var(--qa-pod-icon); }
+html.xy-qa .card .hdr p:first-child { color: var(--qa-pod-title); }
+html.xy-qa .metric.light { box-shadow: var(--qa-pod-shadow); }
+/* "SWITCH TO" popover */
+html.xy-qa .switcher { background: var(--qa-panel); border-color: var(--qa-divider); }
+html.xy-qa .sw-row.current, html.xy-qa .sw-row.current:hover { background: var(--qa-row); }
+
+/* Icons with baked-in colours → recoloured copies in assets/qa/ */
+html.xy-qa img[src="assets/menu-pos.svg"] { content: url(assets/qa/menu-pos.svg); }
+html.xy-qa img[src="assets/menu-check.svg"] { content: url(assets/qa/menu-check.svg); }
+html.xy-qa img[src="assets/imgCloud.svg"] { content: url(assets/qa/imgCloud.svg); }
+html.xy-qa img[src="assets/imgPrint.svg"] { content: url(assets/qa/imgPrint.svg); }
+html.xy-qa img[src="assets/imgPointOfSale.svg"] { content: url(assets/qa/imgPointOfSale.svg); }
+html.xy-qa img[src="assets/imgSouth.svg"] { content: url(assets/qa/imgSouth.svg); }
+html.xy-qa img[src="assets/imgArrowUpward.svg"] { content: url(assets/qa/imgArrowUpward.svg); }
+html.xy-qa img[src="assets/imgHelpTooltip.svg"] { content: url(assets/qa/imgHelpTooltip.svg); }
+html.xy-qa img[src="assets/imgLocalMall.svg"] { content: url(assets/qa/imgLocalMall.svg); }

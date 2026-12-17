@@ -1,6 +1,9 @@
 # XY POS Prototype
 
-Clickable HTML/CSS/JS prototypes built 1:1 from the POS Works Figma file. The site opens on the desktop POS homepage. A floating settings button at the bottom left switches between the **Desktop** and **Phone** versions of the screen you're on.
+Clickable HTML/CSS/JS prototypes built 1:1 from the POS Works Figma file. The site opens on the desktop POS homepage. A floating settings button at the bottom left has two switches:
+
+- **Version:** **Design** (the Figma colours) or **QA** (the POS change-environment flow re-coloured with the live POS dev app's colours). Add `?version=qa` or `?version=design` to any link to pick one.
+- **Device:** **Desktop** or **Phone**. Both switches keep you on the current screen.
 
 | Path | What it is |
 |---|---|

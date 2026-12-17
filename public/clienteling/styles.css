@@ -85,7 +85,7 @@ html.capture .app { width: 390px; height: 844px; border: 0; }
 
 /* iOS status bar (capture only) */
 .ios-status { display: none; position: absolute; left: 0; top: 0; width: 390px; height: 47px; z-index: 3; pointer-events: none; }
-html.capture .ios-status, html.phone .ios-status { display: block; }
+html.phone .ios-status { display: block; }   /* desktop Figma frame (Homepage CA) has no iOS status bar any more */
 .ios-back { display: none; }
 .ios-status .time {
   position: absolute; left: 19px; top: 15px; width: 54px; height: 20px; text-align: center;
@@ -96,7 +96,7 @@ html.capture .ios-status, html.phone .ios-status { display: block; }
 
 /* Header (Figma: pt 60 under the 47px status bar; on desktop the status bar is gone → pt 13) */
 .hdr { flex: none; background: #fff; padding: 13px 10px 8px; }
-html.capture .hdr { padding-top: 60px; }
+html.capture .hdr { padding-top: 24px; }   /* Figma Homepage CA: 24px above the header */
 .hdr-row { display: flex; align-items: flex-start; justify-content: space-between; }
 .who { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; }
 .welcome { display: flex; align-items: center; gap: 5px; }
@@ -123,16 +123,18 @@ html.capture .hdr { padding-top: 60px; }
 .scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
 .scroll::-webkit-scrollbar { display: none; }
 
-.quick { display: flex; gap: 10px; padding: 0 10px; margin-top: 14px; }
+.quick { display: flex; gap: 10px; padding: 0 10px; margin-top: 16px; }   /* Figma: Quick actions at y97 = header 81 + 16 */
 .qa {
   flex: 1 0 0; height: 46px; background: var(--surface); padding: 10px 15px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  /* Figma "Homepage CA" (updated): icon (20) + 6px gap + label, centred in one row */
+  display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 6px;
   transition: background-color 120ms ease;
 }
 .qa:hover { background: #e9e9e9; }
-.qa span { font-size: 8px; line-height: normal; text-transform: uppercase; white-space: nowrap; }
+.qa img { width: 20px; height: 20px; }
+.qa span { font-family: var(--sf); font-size: 12px; font-weight: 400; line-height: normal; letter-spacing: 0; color: #000; text-transform: uppercase; white-space: nowrap; }
 
-.actions { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+.actions { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }   /* Figma: action_list at y159 = 143 + 16 */
 .al-head { display: flex; align-items: center; padding: 0 10px; }
 .al-title { flex: 1 0 0; display: flex; align-items: center; justify-content: space-between; }
 .al-title h2 { font-weight: 500; font-size: 14px; line-height: normal; }
@@ -169,7 +171,6 @@ html.capture .navbar { margin-bottom: -1px; }
 
 /* Optical nudges: Jost stands in for "GA"; these align its glyphs with the Figma render */
 html.capture .ios-status .time { left: 18px; }
-.qa img { position: relative; top: 1px; }
 .al-title h2 { position: relative; top: 1px; }
 .view-all { position: relative; top: 2px; margin-right: 5px; }
 .store span { letter-spacing: 0.6px; }          /* GA Light is wider-set than Jost Light */
@@ -214,3 +215,10 @@ html.phone .app-open { animation: cl-app-open 300ms cubic-bezier(.2,.8,.2,1) bot
   html.phone .device { padding: 0; border-radius: 0; box-shadow: none; background: none; }
   html.phone .phone { width: 100vw; height: 100vh; height: 100dvh; border-radius: 0; }
 }
+
+/* Desktop new-tab view (no capture, no phone): match the Figma "[M] Clienteling – opened from POS" frame.
+   Keep the 47px status-bar space so the header sits where Figma puts it (the iOS status bar itself
+   is not drawn in a desktop browser), and set the store line as Figma does (Jost Light, no extra tracking). */
+html:not(.capture):not(.phone) .hdr { padding-top: 24px; }   /* designer: 24px above "Welcome, Admin120" on desktop */
+html:not(.capture) .store span { letter-spacing: 0; }
+html:not(.capture):not(.phone) .view-all { margin-right: 0; }

@@ -237,12 +237,13 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--blue-500); outl
 .cl-quick { flex: none; display: flex; gap: 10px; padding: 0 10px; margin-top: 14px; }
 .cl .qa {
   flex: 1 0 0; height: 46px; background: #f2f2f2; padding: 10px 15px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  /* Figma 52474:298361: icon (20) + 6px gap + label, centred in one row */
+  display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 6px;
   transition: background-color 120ms ease;
 }
 .cl .qa:active { background: #e5e5e5; }
-.cl .qa img { position: relative; top: 1px; }
-.cl .qa span { font-size: 8px; line-height: normal; text-transform: uppercase; white-space: nowrap; }
+.cl .qa img { width: 20px; height: 20px; }
+.cl .qa span { font-family: var(--sf); font-size: 12px; font-weight: 400; line-height: normal; letter-spacing: 0; color: #000; text-transform: uppercase; white-space: nowrap; }
 
 .cl-actions { flex: none; margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
 .al-head { display: flex; align-items: center; padding: 0 10px; }

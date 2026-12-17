@@ -1,0 +1,7 @@
+/* QA colours for the "Opening Clienteling" loader (a POS-styled screen), matched to the live dev app.
+   The Clienteling app home is a different app (light theme) and keeps its own colours. */
+html.xy-qa #screen-loading { background: var(--qa-app); color: var(--qa-text); }
+html.xy-qa .handoff .who-line, html.xy-qa .handoff .reassure { color: var(--qa-text-2); }
+html.xy-qa .big-btn { background: var(--qa-row); border-color: var(--qa-divider); color: var(--qa-text); }   /* same as the XY POS row */
+html.xy-qa .big-btn:hover { background: var(--qa-row-hover); }
+html.xy-qa .big-btn:focus-visible { outline-color: var(--qa-link); }

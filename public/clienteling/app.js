@@ -17,13 +17,13 @@
   var home = document.getElementById('screen-home');
   var storeName = document.getElementById('storeName');
 
-  /* ---------- Gradient loader: states 1→4, 180ms each ---------- */
+  /* ---------- Gradient loader: states 1→4, 320ms each ---------- */
   var loaderEl = document.getElementById('gloader');
   var tick = null, st = 1;
   function loader(on) {
     clearInterval(tick); tick = null; st = 1;
     loaderEl.setAttribute('data-state', '1');
-    if (on && !CAPTURE) tick = setInterval(function () { st = st % 4 + 1; loaderEl.setAttribute('data-state', String(st)); }, 180);
+    if (on && !CAPTURE) tick = setInterval(function () { st = st % 4 + 1; loaderEl.setAttribute('data-state', String(st)); }, 320);
   }
 
   function show(name) {
@@ -42,7 +42,7 @@
   document.getElementById('cancelBtn').addEventListener('click', function () {
     clearTimeout(bootTimer);
     window.close();
-    setTimeout(function () { if (!window.closed) location.href = '/home/'; }, 150);
+    setTimeout(function () { if (!window.closed) location.href = window.xyKeepVersion ? window.xyKeepVersion('/home/') : '/home/'; }, 150);
   });
 
   /* ---------- Boot ---------- */
